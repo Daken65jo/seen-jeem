@@ -713,6 +713,14 @@
       return a;
     }
 
+    function resolveExternalPhoto(u) {
+      if (!u) return "";
+      if (u.indexOf("static.wikia.nocookie.net") !== -1) {
+        return "https://wsrv.nl/?url=" + encodeURIComponent(u) + "&output=png";
+      }
+      return u;
+    }
+
     function getCoverHTML(cat) {
       if (cat.img) {
         return '<img src="' + cat.img + '" alt="' + cat.name + '" class="w-full h-full object-cover" />';
@@ -1233,7 +1241,7 @@
         } else {
           imgClass = "w-full h-full object-contain rounded-xl";
         }
-        document.getElementById("q-visual-box").innerHTML = '<img referrerpolicy="no-referrer" src="' + slot.q.qPhoto + '" alt="صورة السؤال" class="' + imgClass + '" style="' + imgStyle + '" onerror="this.closest(\'#q-visual-wrap\').classList.add(\'hidden\')" />';
+        document.getElementById("q-visual-box").innerHTML = '<img referrerpolicy="no-referrer" src="' + resolveExternalPhoto(slot.q.qPhoto) + '" alt="صورة السؤال" class="' + imgClass + '" style="' + imgStyle + '" onerror="this.closest(\'#q-visual-wrap\').classList.add(\'hidden\')" />';
         visWrap.classList.remove("hidden");
       } else {
         visWrap.classList.add("hidden");
@@ -1242,7 +1250,7 @@
         document.getElementById("q-answer-visual-box").innerHTML = slot.q.aImg;
         ansVisWrap.classList.remove("hidden");
       } else if (slot.q.aPhoto) {
-        document.getElementById("q-answer-visual-box").innerHTML = '<img referrerpolicy="no-referrer" src="' + slot.q.aPhoto + '" alt="صورة الإجابة" class="w-full h-full object-contain rounded-xl" onerror="this.closest(\'#q-answer-visual-wrap\').classList.add(\'hidden\')" />';
+        document.getElementById("q-answer-visual-box").innerHTML = '<img referrerpolicy="no-referrer" src="' + resolveExternalPhoto(slot.q.aPhoto) + '" alt="صورة الإجابة" class="w-full h-full object-contain rounded-xl" onerror="this.closest(\'#q-answer-visual-wrap\').classList.add(\'hidden\')" />';
         ansVisWrap.classList.remove("hidden");
       } else {
         ansVisWrap.classList.add("hidden");
