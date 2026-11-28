@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
   <title>س ج | سين جيم - لعبة الأسئلة الجماعية المجانية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1232,7 +1233,7 @@
         } else {
           imgClass = "w-full h-full object-contain rounded-xl";
         }
-        document.getElementById("q-visual-box").innerHTML = '<img src="' + slot.q.qPhoto + '" alt="صورة السؤال" class="' + imgClass + '" style="' + imgStyle + '" onerror="this.closest(\'#q-visual-wrap\').classList.add(\'hidden\')" />';
+        document.getElementById("q-visual-box").innerHTML = '<img referrerpolicy="no-referrer" src="' + slot.q.qPhoto + '" alt="صورة السؤال" class="' + imgClass + '" style="' + imgStyle + '" onerror="this.closest(\'#q-visual-wrap\').classList.add(\'hidden\')" />';
         visWrap.classList.remove("hidden");
       } else {
         visWrap.classList.add("hidden");
@@ -1241,7 +1242,7 @@
         document.getElementById("q-answer-visual-box").innerHTML = slot.q.aImg;
         ansVisWrap.classList.remove("hidden");
       } else if (slot.q.aPhoto) {
-        document.getElementById("q-answer-visual-box").innerHTML = '<img src="' + slot.q.aPhoto + '" alt="صورة الإجابة" class="w-full h-full object-contain rounded-xl" onerror="this.closest(\'#q-answer-visual-wrap\').classList.add(\'hidden\')" />';
+        document.getElementById("q-answer-visual-box").innerHTML = '<img referrerpolicy="no-referrer" src="' + slot.q.aPhoto + '" alt="صورة الإجابة" class="w-full h-full object-contain rounded-xl" onerror="this.closest(\'#q-answer-visual-wrap\').classList.add(\'hidden\')" />';
         ansVisWrap.classList.remove("hidden");
       } else {
         ansVisWrap.classList.add("hidden");
